@@ -5,31 +5,16 @@
   import SidebarReviews from "#lib/components/sidebarReviews.svelte";
   import SidebarDetails from "#lib/components/sidebarDetails.svelte";
   import Map from '#lib/components/Map.svelte';
+	import LocationPicker from "#lib/components/LocationPicker.svelte";
 
   const session = authClient.useSession()
 
   const { data } = $props();
   let reviews = $state(data.reviews);
   let specificReview = $state("")
-
-  async function handleLogout() {
-      await authClient.signOut({
-          fetchOptions: {
-              onSuccess: () => {
-                  void goto('/signin')
-              },
-          },
-      });
-  }
-  
-  function handleNewReview(newReview) {
-    reviews.unshift(newReview)
-  }
-
   let showModal = $state(false);
 
-
-
+  
   async function handleLogout() {
       await authClient.signOut({
           fetchOptions: {
@@ -54,7 +39,6 @@
     reviews = reviews.filter(r => r._id !== review._id);
   }
 
-  let showModal = $state(false);
   
 </script>
 <div id='signout'>
@@ -101,6 +85,8 @@
 {#if showModal}
   <CreateReviewModal onReviewCreated={handleNewReview} onClose={() => showModal = false} />
 {/if}
+
+
 
 <style>
   .map-col {
