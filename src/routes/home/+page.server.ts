@@ -11,8 +11,8 @@ export const load: PageServerLoad = async ({ request }) => {
         redirect(302, '/signin')
     } 
     const user_Id = session?.user.id
-    const reviews = await db.collection("reviews")
-                  .find({ user_id: user_Id})
-                  .sort({ _id: -1})
+    const reviews = db.collection("reviews")
+        .find({ user_id: user_Id })
+        .sort({ _id: -1 })
     return {reviews:EJSON.serialize(await reviews.toArray())}
 }

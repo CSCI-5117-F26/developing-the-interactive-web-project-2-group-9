@@ -15,7 +15,6 @@ export const POST: RequestHandler = async ({ request, params }) => {
   if (!session) {
     redirect(302, "/");
   }
-  console.log("in server")
   const review = {
       user_id: session.user.id,
       name: new_review.name,

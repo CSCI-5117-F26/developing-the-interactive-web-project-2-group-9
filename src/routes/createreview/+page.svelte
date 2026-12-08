@@ -1,6 +1,6 @@
-<!-- <head>
+<svelte:head>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bulma@1.0.4/css/bulma.min.css">
-</head>
+</svelte:head>
 
 
 <script lang='ts'>
@@ -142,8 +142,3 @@
   </div>
 </div>
 
-
-
-
-
- -->

@@ -41,6 +41,77 @@
 
 </script>
 
+<style>
+    :global(body) {
+    position: fixed;
+    inset: 0;
+    min-height: 100vh;
+    background-color: #fce6d0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    }
+
+    form {
+        background: #e6ccb2;
+        padding: 2.5rem;
+        border: 2px solid;
+        border-color: #ddb892;
+        border-radius: 5px;
+    }
+
+    h1 {
+        margin-top: 0;
+        margin-bottom: 0.5rem;
+        color: #7f5539;
+        font-size: 2rem;
+    }
+
+    p {
+        color: #9c6644;
+    }
+
+    label {
+        display: flex;
+        margin-bottom: 0.5rem;
+        margin-top: 1rem;
+        font-weight: bold;
+        color: #7f5539;
+    }
+
+    input {
+        width: 100%;
+        padding: 0.85rem 1rem;
+        border: 2px solid;
+        border-color: #ddb892;
+        background: #ede0d4;
+        font-size: 1rem;
+        border-radius: 5px;
+    }
+
+    button {
+        width: 100%;  
+        margin-top: 1.5rem;
+        padding: 0.9rem;
+        border-radius: 5px;
+        background: #7f5539;
+        color: white;
+        font-size: 1rem;
+        font-weight: bold;
+    }
+
+    a {
+        color: #7f5539;
+        font-weight: bold;
+    }
+
+    p:last-child {
+        margin-top: 1.5rem;
+        text-align: center;
+    }
+
+</style>
+
 <div>
     <form onsubmit={handleSignup}>
 
