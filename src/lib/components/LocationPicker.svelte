@@ -1,0 +1,112 @@
+<script lang="ts">
+	import { onMount } from 'svelte';
+	import { PUBLIC_GEOAPIFY_API_KEY } from '$app/env/public';
+	import type { GeocoderAutocomplete } from '@geoapify/geocoder-autocomplete';
+
+    let {
+        lat = $bindable(),
+        lng = $bindable(),
+        address = $bindable('')
+    }: {
+        lat?: number;
+        lng?: number;
+        address?: string;
+    } = $props();
+
+
+	// shape of what we actually read from a result
+	type GeoProps = { lat: number; lon: number; formatted: string };
+	type GeoFeature = { properties?: GeoProps };
+	type GeoResponse = { features?: GeoFeature[] };
+
+	let locating = $state(false);
+	let error = $state('');
+	let searchEl: HTMLDivElement;
+	let autocomplete: GeocoderAutocomplete;
+
+	onMount(async () => {
+		const mod = await import('@geoapify/geocoder-autocomplete');
+		await import('@geoapify/geocoder-autocomplete/styles/minimal.css');
+
+		autocomplete = new mod.GeocoderAutocomplete(searchEl, PUBLIC_GEOAPIFY_API_KEY, {
+			skipIcons: true
+		});
+
+		autocomplete.on('select', (result) => {
+			const p = (result as GeoFeature)?.properties;
+			if (!p) return;
+			lat = p.lat;
+			lng = p.lon;
+			address = p.formatted;
+			error = '';
+		});
+	});
+
+    function useCurrentLocation() {
+	error = '';
+	if (!navigator.geolocation) {
+		error = 'Your browser does not support location.';
+		return;
+	}
+	locating = true;
+	navigator.geolocation.getCurrentPosition(
+		(pos) => {
+			void (async () => {
+				try {
+					lat = pos.coords.latitude;
+					lng = pos.coords.longitude;
+					address = await reverseGeocode(lat, lng);
+				} catch {
+					error = 'Could not determine your address.';
+				} finally {
+					locating = false;
+				}
+			})();
+		},
+		() => {
+			error = 'Could not get your location.';
+			locating = false;
+		},
+		{ enableHighAccuracy: true, timeout: 10000 }
+	);
+}
+
+
+	async function reverseGeocode(la: number, ln: number): Promise<string> {
+		const fallback = `${la.toFixed(5)}, ${ln.toFixed(5)}`;
+		try {
+			const res = await fetch(
+				`https://api.geoapify.com/v1/geocode/reverse?lat=${la}&lon=${ln}&apiKey=${PUBLIC_GEOAPIFY_API_KEY}`
+			);
+			const data = (await res.json()) as GeoResponse;
+			return data.features?.[0]?.properties?.formatted ?? fallback;
+		} catch {
+			return fallback;
+		}
+	}
+</script>
+
+<div class="location-picker">
+	<div bind:this={searchEl}></div>
+
+	<button type="button" onclick={useCurrentLocation} disabled={locating}>
+		{locating ? 'Locating…' : '📍 Use my current location'}
+	</button>
+
+	{#if address}
+		<p class="selected">📍 {address}</p>
+	{/if}
+	{#if error}
+		<p class="error">{error}</p>
+	{/if}
+
+	<input type="hidden" name="lat" value={lat ?? ''} />
+	<input type="hidden" name="lng" value={lng ?? ''} />
+	<input type="hidden" name="address" value={address ?? ''} />
+</div>
+
+<style>
+	.location-picker { display: flex; flex-direction: column; gap: 8px; }
+	.selected { color: green; }
+	.error { color: red; }
+</style>
