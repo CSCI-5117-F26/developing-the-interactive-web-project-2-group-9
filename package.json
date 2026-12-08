@@ -41,6 +41,7 @@
 		"@vercel/functions": "^3.12.1",
 		"better-auth": "^1.7.29",
 		"bulma": "^1.0.4",
+		"ci": "^2.3.0",
 		"leaflet": "^1.9.4",
 		"mongodb": "^7.10.0"
 	}
