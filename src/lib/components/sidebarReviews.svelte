@@ -1,6 +1,10 @@
 
 <script lang="ts">
-  const { reviews } = $props()
+  const { reviews, onSelectedReview } = $props()
+
+  function sendReview(review) {
+    onSelectedReview(review)
+  }
 </script>
 
 
@@ -16,13 +20,13 @@
     {:else}
     <ul>
       {#each reviews as review }
-      <div class="box">
+      <button class="box has-text-centered" onclick={() => sendReview(review)}>
         {#if review.name.length < 30}
           <ul id="reviewList">{review.name}</ul>
         {:else}
           <ul id="reviewList">{review.name.slice(1,30)}....</ul>
         {/if}
-      </div>
+      </button>
       {/each}
     </ul>
     {/if}

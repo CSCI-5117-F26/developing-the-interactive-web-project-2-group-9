@@ -3,11 +3,14 @@
 	import { goto } from "$app/navigation";
   import CreateReviewModal from '#lib/components/createReview.svelte';
   import SidebarReviews from "#lib/components/sidebarReviews.svelte";
+  import SidebarDetails from "#lib/components/sidebarDetails.svelte";
 
   const session = authClient.useSession()
 
   const { data } = $props();
   let reviews = $state(data.reviews);
+  let specificReview = $state("")
+
 
 
   async function handleLogout() {
@@ -23,9 +26,19 @@
   function handleNewReview(newReview) {
     reviews.unshift(newReview)
   }
+  function viewReview(review) {
+    specificReview = review
+  }
+  function exitDetails() {
+    specificReview = ""
+  }
+  function deleteReview(review) {
+    specificReview = ""
+    reviews = reviews.filter(r => r._id !== review._id);
+  }
 
   let showModal = $state(false);
-
+  
 </script>
 <div id='signout'>
   {#if $session.isPending}
@@ -42,7 +55,11 @@
 
 <div class="columns">
   <div class="columns is-one-quarter">
-    <SidebarReviews reviews={reviews}/>
+    {#if specificReview == ""}
+      <SidebarReviews reviews={reviews} onSelectedReview={viewReview}/>
+    {:else}
+      <SidebarDetails review={specificReview} onExitDetails={exitDetails} onDelete={deleteReview}/>
+    {/if}
   </div>
 </div>
 
@@ -50,5 +67,7 @@
 <button id="addReviewButton"class="button is-large" onclick={() => showModal = true}>+</button>
 
 {#if showModal}
-    <CreateReviewModal onReviewCreated={handleNewReview} onClose={() => showModal = false} />
+    <CreateReviewModal 
+      onReviewCreated={handleNewReview} 
+      onClose={() => showModal = false} />
 {/if}

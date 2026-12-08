@@ -20,9 +20,9 @@
   async function add_review() {
       console.log("hi")
       const result = await fetch(`/createreview`, {
-      method: "POST",
-      headers: {"Content-Type": "application/json"},
-      body: JSON.stringify({name, location, description, rating})
+        method: "POST",
+        headers: {"Content-Type": "application/json"},
+        body: JSON.stringify({name, location, description, rating})
       })
       if (result.ok) {
         console.log(result)
