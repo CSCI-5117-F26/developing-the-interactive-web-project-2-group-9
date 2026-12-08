@@ -11,7 +11,7 @@
 	let L: typeof import('leaflet');
 	let placeMarkers: Layer[] = [];
 	let currentMarker: Marker | undefined;
-	let isLocating = $state(false);
+	// let isLocating = $state(false);
 
 	onMount(async () => {
 		L = await import('leaflet');
@@ -25,10 +25,10 @@
 		L.Icon.Default.mergeOptions({ iconRetinaUrl: markerIcon2x, iconUrl: markerIcon, shadowUrl: markerShadow });
 
 		// map = L.map(mapContainer).setView([39.8283, -98.5795], 4);
-        map = L.map(mapContainer, { maxZoom: 20 });
+        map = L.map(mapContainer, { maxZoom: 18 }).setView([44.9727, -93.2354], 13);;
 		L.tileLayer(
 			`https://basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}.png?key=${PUBLIC_CARTO_API_KEY}`,
-			{ attribution: '© OpenStreetMap, © CARTO', subdomains: 'abcd', maxZoom: 20 }
+			{ attribution: '© OpenStreetMap, © CARTO', subdomains: 'abcd', maxZoom: 18 }
 		).addTo(map);
 
 		map.on('locationfound', (e) => {
@@ -75,15 +75,15 @@
 </script>
 
 <div bind:this={mapContainer} class="map"></div>
-<p></p>
+<!-- <p></p>
 <button type="button" onclick={findMyLocation} disabled={isLocating}>
 	{isLocating ? 'Locating…' : 'Get current location'}
-</button>
+</button> -->
 
 <style>
 	.map {
 		height: 100%;
 		width: 100%;
-		min-height: 600px;
+		min-height: 400px;
 	}
 </style>

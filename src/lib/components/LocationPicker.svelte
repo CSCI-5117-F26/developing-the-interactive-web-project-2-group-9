@@ -13,8 +13,6 @@
         address?: string;
     } = $props();
 
-
-	// shape of what we actually read from a result
 	type GeoProps = { lat: number; lon: number; formatted: string };
 	type GeoFeature = { properties?: GeoProps };
 	type GeoResponse = { features?: GeoFeature[] };
