@@ -1,5 +1,6 @@
 
 <script lang="ts">
+
   const { reviews, onSelectedReview } = $props()
 
   function sendReview(review) {
@@ -11,7 +12,7 @@
 
 
 
-<section id="sidebar" class='section'>
+<div class='review-panel'>
   <div class='container'>
     {#if reviews.length == 0}
     <div class="box is-primary">
@@ -30,5 +31,7 @@
       {/each}
     </ul>
     {/if}
+    <p></p>
   </div>
-</section>
+  
+</div>

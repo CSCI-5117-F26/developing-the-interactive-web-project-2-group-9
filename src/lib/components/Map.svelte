@@ -10,8 +10,7 @@
 	let map: LeafletMap | undefined = $state();
 	let L: typeof import('leaflet');
 	let placeMarkers: Layer[] = [];
-	let currentMarker: Marker | undefined;
-	// let isLocating = $state(false);
+	let userMarker: Marker | undefined;
 
 	onMount(async () => {
 		L = await import('leaflet');
@@ -24,25 +23,28 @@
 		delete (L.Icon.Default.prototype as any)._getIconUrl;
 		L.Icon.Default.mergeOptions({ iconRetinaUrl: markerIcon2x, iconUrl: markerIcon, shadowUrl: markerShadow });
 
-		// map = L.map(mapContainer).setView([39.8283, -98.5795], 4);
-        map = L.map(mapContainer, { maxZoom: 18 }).setView([44.9727, -93.2354], 13);;
+		map = L.map(mapContainer, { maxZoom: 18 }).setView([44.9727, -93.2354], 14);
 		L.tileLayer(
 			`https://basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}.png?key=${PUBLIC_CARTO_API_KEY}`,
 			{ attribution: '© OpenStreetMap, © CARTO', subdomains: 'abcd', maxZoom: 18 }
 		).addTo(map);
 
-		map.on('locationfound', (e) => {
-			isLocating = false;
-			if (currentMarker) currentMarker.remove();
-			currentMarker = L!.marker(e.latlng).addTo(map!).bindPopup('You are here!').openPopup();
-		});
-		map.on('locationerror', (e) => {
-			isLocating = false;
-			alert(`Could not find location: ${e.message}`);
-		});
+		setTimeout(() => map?.invalidateSize(), 0)
+
+		if (navigator.geolocation) {
+			navigator.geolocation.getCurrentPosition(
+				(pos) => {
+					const latlng: [number, number] = [pos.coords.latitude, pos.coords.longitude];
+					map?.setView(latlng, 14);
+					userMarker = L!.circleMarker(latlng, { radius: 8, color: '#2563eb', fillColor: '#3b82f6', fillOpacity: 0.9, weight: 3 })
+						.addTo(map!).bindPopup('You are here');
+				},
+				() => {},
+				{ enableHighAccuracy: true, timeout: 8000 }
+			);
+		}
 	});
 
-	// re-runs whenever `places` changes (or the map finishes initializing)
 	$effect(() => {
 		if (!map || !L) return;
 
@@ -65,25 +67,56 @@
 		}
 	});
 
+	function findMyLocation() {
+		if(!map || !L) return;
+		if(!navigator.geolocation) return;
+		navigator.geolocation.getCurrentPosition(
+			(pos) => {
+				const latlng: [number, number] = [pos.coords.latitude, pos.coords.longitude];
+				if(userMarker) userMarker.remove();
+				userMarker = L!.circleMarker(latlng, {
+					radius: 8,
+					color: '#2563eb',
+					fillColor: '#3b82f6',
+					fillOpacity: 0.9,
+					weight: 3
+				}).addTo(map!).bindPopup('You are here');
+				map!.setView(latlng, 15)
+			},
+			() => alert('Could not get your location.'),
+			{ enableHighAccuracy: true, timeout: 8000 }
+		)
+	}
+
 	onDestroy(() => map?.remove());
 
-	function findMyLocation() {
-		if (!map) return;
-		isLocating = true;
-		map.locate({ setView: true, maxZoom: 16 });
-	}
 </script>
 
-<div bind:this={mapContainer} class="map"></div>
-<!-- <p></p>
-<button type="button" onclick={findMyLocation} disabled={isLocating}>
-	{isLocating ? 'Locating…' : 'Get current location'}
-</button> -->
+<div bind:this={mapContainer} class="map">
+	<button type="button" class="locate-btn" onclick={findMyLocation} aria-label="Find my location">
+		📍
+	</button>
+</div>
 
 <style>
 	.map {
 		height: 100%;
 		width: 100%;
-		min-height: 400px;
+		min-height: 500px;
 	}
+	.locate-btn {
+		position: absolute;
+		top: 80px;
+		left: 10px;
+		z-index: 1000;
+		width: 34px;
+		height: 34px;
+		border: 2px solid rgba(0,0,0,0.2);
+		border-radius: 4px;
+		background: white;
+		cursor: pointer;
+		font-size: 1rem;
+		box-shadow: 0 1px 4px rgba(0,0,0,0.3);
+	}
+	.locate-btn:hover { background: #f4f4f4; }
 </style>
