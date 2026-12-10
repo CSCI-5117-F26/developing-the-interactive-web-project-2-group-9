@@ -1,4 +1,3 @@
-// src/routes/(app)/+layout.server.ts
 import { auth } from '#lib/server/auth.ts';
 import { redirect } from '@sveltejs/kit';
 import type { LayoutServerLoad } from './$types';

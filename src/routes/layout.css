@@ -28,12 +28,18 @@ body {
     transform: translateY(-2px);
 } */
 
+.sidebar-footer {
+    margin-top: auto;
+    border-top: 1px solid #ddb892;
+    padding-top: var(--space-md);
+}
+
 /* ============ Sign out ============ */
 #signout {
-    position: absolute;
-    right: 5%;
-    top: 3%;
-    z-index: 1000;
+    /* position: absolute; */
+    /* right: 5%; */
+    /* top: 3%; */
+    /* z-index: 1000; */
     color: #7f5539;
 }
 
@@ -55,16 +61,29 @@ body {
     opacity: 0.7;
     transform: translateY(-2px);
 }
-.reviews-col {
+/* .reviews-col {
     width: 365px;
     flex-shrink: 0;
     overflow-y: auto;
     background: #e6ccb2;
     padding: 1.5rem;
     border-right: 1px solid #ddb892;
+    height: 100dvh;
+} */
+
+.reviews-col {
+    position: fixed;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    width: 365px;
+    height: 100dvh;
+    overflow-y: auto;
+    background: #e6ccb2;
+    padding: 1.5rem;
+    border-right: 1px solid #ddb892;
+    z-index: 2;
 }
-
-
 
 .review-row {
     display: flex;
@@ -76,6 +95,43 @@ body {
 .review-row .box {
     flex: 1;
     text-align: center;
+}
+
+.review-modal .modal-card-head {
+    background-color: #e6ccb2;
+    border-bottom: 2px solid #ddb892;
+}
+
+.review-modal .modal-card-title {
+    color: #7f5539;
+}
+
+.review-modal .modal-card-body {
+    background-color: #fce6d0;
+}
+
+.review-modal .label {
+    color: #7f5539;
+}
+
+.review-modal .input,
+.review-modal .textarea {
+    border: 2px solid #ddb892;
+    background-color: #ede0d4;
+    color: #7f5539;
+}
+
+.review-modal .input::placeholder,
+.review-modal .textarea::placeholder {
+    color: #a9896b;
+    opacity: 1;
+}
+
+.review-modal .submit-btn {
+    background-color: #7f5539;
+    color: white;
+    border: none;
+    font-weight: bold;
 }
 
 .emoji {
@@ -142,9 +198,30 @@ body {
     cursor: default;
 }
 
+/* .map-col {
+    flex: 1;
+    position: relative;
+    height: 100dvh;
+}
+
 .map-col {
     flex: 1;
     position: relative;
+    height: 100dvh;
+    position: fixed;
+    top: 0;
+    left: 400px;
+    right: 0;
+    bottom: 0;
+} */
+
+.map-col {
+    position: fixed;
+    top: 0;
+    left: 365px;
+    /* starts where the sidebar ends */
+    right: 0;
+    bottom: 0;
 }
 
 .leaflet-container {
@@ -153,4 +230,17 @@ body {
 
 .modal {
     z-index: 2000 !important;
+}
+
+.avatar {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    border: 2px solid #7f5539;
+}
+
+.profile-panel {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
 }

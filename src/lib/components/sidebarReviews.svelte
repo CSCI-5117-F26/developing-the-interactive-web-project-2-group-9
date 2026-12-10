@@ -1,6 +1,5 @@
 
 <script lang="ts">
-	import LocationPicker from "./LocationPicker.svelte";
 
   const { reviews, onSelectedReview } = $props()
 
@@ -34,5 +33,5 @@
     {/if}
     <p></p>
   </div>
-  <LocationPicker/>
+  
 </div>

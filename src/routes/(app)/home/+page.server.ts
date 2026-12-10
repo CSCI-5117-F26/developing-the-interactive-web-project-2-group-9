@@ -14,5 +14,8 @@ export const load: PageServerLoad = async ({ request }) => {
     const reviews = db.collection("reviews")
         .find({ user_id: user_Id })
         .sort({ _id: -1 })
-    return {reviews:EJSON.serialize(await reviews.toArray())}
+    return {
+        reviews:EJSON.serialize(await reviews.toArray()),
+        user: { name: session.user.name, email: session.user.email }
+    }
 }

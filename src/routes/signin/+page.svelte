@@ -22,7 +22,7 @@
                 errorMsg = error.message ?? 'Sign in failed.'
                 return
             }
-            goto('/')
+            await goto('/home')
         } catch {
             errorMsg = 'Sorry something went wrong. Try again.'
         } finally {
