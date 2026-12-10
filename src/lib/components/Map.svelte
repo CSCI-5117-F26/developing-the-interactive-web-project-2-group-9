@@ -32,12 +32,12 @@
 		).addTo(map);
 
 		map.on('locationfound', (e) => {
-			isLocating = false;
+			// isLocating = false;
 			if (currentMarker) currentMarker.remove();
 			currentMarker = L!.marker(e.latlng).addTo(map!).bindPopup('You are here!').openPopup();
 		});
 		map.on('locationerror', (e) => {
-			isLocating = false;
+			// isLocating = false;
 			alert(`Could not find location: ${e.message}`);
 		});
 	});
@@ -67,11 +67,11 @@
 
 	onDestroy(() => map?.remove());
 
-	function findMyLocation() {
-		if (!map) return;
-		isLocating = true;
-		map.locate({ setView: true, maxZoom: 16 });
-	}
+	// function findMyLocation() {
+	// 	if (!map) return;
+	// 	isLocating = true;
+	// 	map.locate({ setView: true, maxZoom: 16 });
+	// }
 </script>
 
 <div bind:this={mapContainer} class="map"></div>

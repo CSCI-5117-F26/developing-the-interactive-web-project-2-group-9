@@ -1,6 +1,6 @@
 import { auth } from "#lib/server/auth.ts"
 import { redirect } from "@sveltejs/kit"
-import type { PageServerLoad } from "../$types"
+import type { PageServerLoad } from "../../$types"
 import {db, EJSON} from '#lib/mongo.server.ts'
 
 export const load: PageServerLoad = async ({ request }) => {

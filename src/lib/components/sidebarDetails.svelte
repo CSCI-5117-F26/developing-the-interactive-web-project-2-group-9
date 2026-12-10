@@ -51,7 +51,9 @@
 
 </script>
 
-<section id="sidebar" class="section">
+<div class="review-panel">
+  <button class="button is-small mb-3" type="button" onclick={onExitDetails}>← Back</button>
+
   <div class="review-item-container">
     <div class="review-row">
       <span class="emoji">📝</span>
@@ -78,7 +80,7 @@
     <div class="review-row">
       <span class="emoji">💭</span>
       {#if editing}
-        <input class="input" type="textare" bind:value={description} />
+        <textarea class="textarea" bind:value={description}></textarea>
       {:else}
       <div class="box has-text-centered">
         <h1>{description}</h1>
@@ -101,18 +103,15 @@
       {/if}
     </div>
 
-
-
-
-
-
   </div>
-</section>
 
-{#if !editing}
-  <button id="editButton" class="button is-small" onclick={() => editing = true}>Edit</button>
-{:else}
-  <button id="editButton" class="button is-small" onclick={() => editing = false}>Editing</button>
-  <button id="confirmButton" class="button is-medium is-warning" onclick={editReview}>Confirm Changes</button>
-  <button id="deleteButton" class="button is-medium is-danger" onclick={deleteReview}>Delete Review</button>
-{/if}
+  {#if !editing}
+    <button id="editButton" class="button is-small" onclick={() => editing = true}>Edit</button>
+  {:else}
+    <!-- <button id="editButton" class="button is-small" onclick={() => editing = false}>Editing</button> -->
+    <button id="confirmButton" class="button is-medium is-warning" onclick={editReview}>Confirm Changes</button>
+    <button id="deleteButton" class="button is-medium is-danger" onclick={deleteReview}>Delete Review</button>
+  {/if}
+</div>
+
+
