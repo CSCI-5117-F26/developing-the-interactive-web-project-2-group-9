@@ -48,6 +48,9 @@
 
 		<section class="modal-card-body">
 			<form>
+				<figure class="review-image">
+					<span>No image yet</span>
+				</figure>
 				<div class="field">
 					<label for="item" class="label">Review Item</label>
 					<div class="control">

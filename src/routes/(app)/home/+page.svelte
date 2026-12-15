@@ -25,7 +25,9 @@
 		return [...groups.values()];
 	});
 
-	function addReview(newReview) { reviews = [newReview, ...reviews]; }
+	function addReview(newReview) { 
+		reviews = [newReview, ...reviews]; 
+	}
 	function exitDetails() { selected = null; }
 	function deleteReview(review) {
 		selected = null;
@@ -59,24 +61,26 @@
 			<SidebarDetails review={selected} onExitDetails={exitDetails} onDelete={deleteReview} />
 		{/key}
 	{:else if selectedList}
-		<button type="button" class="button is-small" onclick={() => (selectedList = null)}>← Back</button>
 		<SidebarReviews
 			reviews={selectedList}
 			onSelectedReview={(r) => { selected = r; }}
+			onExitDetails={() => (selectedList = null)}
 		/>
 	{:else}
 		<div class="profile-panel">
-			<div class="profile-header">
-				<div class="avatar"></div>
-				<p class="profile-name">{data.user.name}</p>
-				<p class="profile-email">{data.user.email}</p>
+			<div class="has-text-centered pb-4">
+				<div class="avatar mx-auto mb-3"></div>
+				<p class="title is-5 mb-1">{data.user.name}</p>
+				<p class="subtitle is-6">{data.user.email}</p>
 			</div>
-			<nav class="profile-menu">
-				<button type="button">Edit profile</button>
-				<button type="button">Friends</button>
-			</nav>
+			<aside class="menu">
+				<ul class="menu-list">
+					<li><a>Edit profile</a></li>
+					<li><a>Friends</a></li>
+				</ul>
+			</aside>
 			<div class="sidebar-footer">
-				<button class="button is-ghost" onclick={handleLogout} type="button">Sign out</button>
+				<button class="button" onclick={handleLogout} type="button">Sign out</button>
 			</div>
 		</div>
 	{/if}
