@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { goto } from "$app/navigation";
+  import 'bulma/css/versions/bulma-no-dark-mode.min.css';
 
 
   const { review, onExitDetails, onDelete } = $props()
@@ -54,64 +54,67 @@
 <div class="review-panel">
   <button class="button is-small mb-3" type="button" onclick={onExitDetails}>← Back</button>
 
-  <div class="review-item-container">
-    <div class="review-row">
-      <span class="emoji">📝</span>
-      {#if editing}
-        <input class="input" type="text" bind:value={name} />
-      {:else}
-      <div class="box has-text-centered">
-        <h1>{name}</h1>
-      </div>
-      {/if}
-    </div>
+  <figure class="review-image">
+    {#if review.image}
+      <img src={review.image} alt={name} />
+    {:else}
+      <span>No image yet</span>
+    {/if}
+  </figure>
 
-    <div class="review-row">
-      <span class="emoji">📍</span>
-      {#if editing}
-        <input class="input" type="text" bind:value={location} />
-      {:else}
-      <div class="box has-text-centered">
-        <h1>{location}</h1>
-      </div>
-      {/if}
-    </div>
-
-    <div class="review-row">
-      <span class="emoji">💭</span>
-      {#if editing}
-        <textarea class="textarea" bind:value={description}></textarea>
-      {:else}
-      <div class="box has-text-centered">
-        <h1>{description}</h1>
-      </div>
-      {/if}
-    </div>
-
-    <div class="review-row">
-      {#if review.rating != 5}
-        <span class="emoji">⭐</span>
-      {:else}
-        <span class="emoji">🌟</span>
-      {/if}
-      {#if editing}
-        <input class="input" type="text" bind:value={rating} />
-      {:else}
-      <div class="box has-text-centered">
-        <h1>{rating}</h1>
-      </div>
-      {/if}
-    </div>
-
+  <div class="field">
+    <label class="label">Review Item</label>
+    {#if editing}
+      <input class="input" type="text" bind:value={name} />
+    {:else}
+      <p class="review-value is-title">{name}</p>
+    {/if}
   </div>
 
-  {#if !editing}
-    <button id="editButton" class="button is-small" onclick={() => editing = true}>Edit</button>
+  <div class="field">
+    <label class="label">Location</label>
+    {#if editing}
+      <input class="input" type="text" bind:value={location} />
+    {:else}
+      <p class="review-value">{location}</p>
+    {/if}
+  </div>
+
+  <div class="field">
+    <label class="label">Personal Review</label>
+    {#if editing}
+      <textarea class="textarea" bind:value={description}></textarea>
+    {:else}
+      <p class="review-value">{description}</p>
+    {/if}
+  </div>
+
+<div class="field">
+  <label class="label">Star Rating</label>
+  {#if editing}
+    <div class="star-rating is-editable">
+      {#each [1, 2, 3, 4, 5] as n}
+        <label>
+          <input type="radio" name="edit-rating" value={n} bind:group={rating} />
+          <span class:active={n <= rating}>★</span>
+        </label>
+      {/each}
+    </div>
   {:else}
-    <!-- <button id="editButton" class="button is-small" onclick={() => editing = false}>Editing</button> -->
-    <button id="confirmButton" class="button is-medium is-warning" onclick={editReview}>Confirm Changes</button>
-    <button id="deleteButton" class="button is-medium is-danger" onclick={deleteReview}>Delete Review</button>
+    <div class="star-rating">
+      {#each [1, 2, 3, 4, 5] as n}
+        <span class:active={n <= rating}>★</span>
+      {/each}
+    </div>
   {/if}
 </div>
 
-
+  <div class="buttons mt-4">
+    {#if !editing}
+      <button id="editButton" class="button" onclick={() => editing = true}>Edit</button>
+    {:else}
+      <button id="confirmButton" class="button" onclick={editReview}>Confirm Changes</button>
+      <button id="deleteButton" class="button" onclick={deleteReview}>Delete Review</button>
+    {/if}
+  </div>
+</div>

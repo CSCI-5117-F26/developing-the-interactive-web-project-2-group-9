@@ -6,11 +6,15 @@
 	type Place = { id: string; name: string; lat: number; lng: number };
 	let { places = [], onselect }: { places?: Place[]; onselect?: (p: Place) => void } = $props();
 
+	const DEFAULT_CENTER: [number, number] = [44.9727, -93.2354];
+	const DEFAULT_ZOOM = 14;
+
 	let mapContainer: HTMLDivElement;
 	let map: LeafletMap | undefined = $state();
 	let L: typeof import('leaflet');
 	let placeMarkers: Layer[] = [];
 	let userMarker: Marker | undefined;
+	
 
 	onMount(async () => {
 		L = await import('leaflet');
@@ -23,36 +27,36 @@
 		delete (L.Icon.Default.prototype as any)._getIconUrl;
 		L.Icon.Default.mergeOptions({ iconRetinaUrl: markerIcon2x, iconUrl: markerIcon, shadowUrl: markerShadow });
 
-		map = L.map(mapContainer, { maxZoom: 18 }).setView([44.9727, -93.2354], 14);
+		map = L.map(mapContainer, { maxZoom: 18 }).setView(DEFAULT_CENTER, DEFAULT_ZOOM);
 		L.tileLayer(
 			`https://basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}.png?key=${PUBLIC_CARTO_API_KEY}`,
 			{ attribution: '© OpenStreetMap, © CARTO', subdomains: 'abcd', maxZoom: 18 }
 		).addTo(map);
 
-		setTimeout(() => map?.invalidateSize(), 0)
+		map.on('locationfound', (e) => {
+			map!.setView(e.latlng, DEFAULT_ZOOM);
+			userMarker?.remove();
+			userMarker = L!.circleMarker(e.latlng, {
+				radius: 8, color: '#2563eb', fillColor: '#3b82f6', fillOpacity: 0.9, weight: 3
+			}).addTo(map!).bindPopup('You are here');
+		});
 
-		if (navigator.geolocation) {
-			navigator.geolocation.getCurrentPosition(
-				(pos) => {
-					const latlng: [number, number] = [pos.coords.latitude, pos.coords.longitude];
-					map?.setView(latlng, 14);
-					userMarker = L!.circleMarker(latlng, { radius: 8, color: '#2563eb', fillColor: '#3b82f6', fillOpacity: 0.9, weight: 3 })
-						.addTo(map!).bindPopup('You are here');
-				},
-				() => {},
-				{ enableHighAccuracy: true, timeout: 8000 }
-			);
-		}
+		map.on('locationerror', (e) => {
+			console.warn('Location unavailable:', e.message);
+			fallbackView()
+		});
+
+		map = map;
+		setTimeout(()=> map?.invalidateSize(), 0)
+		findMyLocation();
 	});
 
 	$effect(() => {
 		if (!map || !L) return;
 
-		// clear old pins
 		for (const m of placeMarkers) m.remove();
 		placeMarkers = [];
 
-		// draw current pins
 		for (const place of places) {
 			const marker = L.marker([place.lat, place.lng])
 				.addTo(map)
@@ -60,32 +64,10 @@
 				.on('click', () => onselect?.(place));
 			placeMarkers.push(marker);
 		}
-
-		if (places.length) {
-			const bounds = L.latLngBounds(places.map((p) => [p.lat, p.lng]));
-			map.fitBounds(bounds, { padding: [80, 80], maxZoom: 14 });
-		}
 	});
 
 	function findMyLocation() {
-		if(!map || !L) return;
-		if(!navigator.geolocation) return;
-		navigator.geolocation.getCurrentPosition(
-			(pos) => {
-				const latlng: [number, number] = [pos.coords.latitude, pos.coords.longitude];
-				if(userMarker) userMarker.remove();
-				userMarker = L!.circleMarker(latlng, {
-					radius: 8,
-					color: '#2563eb',
-					fillColor: '#3b82f6',
-					fillOpacity: 0.9,
-					weight: 3
-				}).addTo(map!).bindPopup('You are here');
-				map!.setView(latlng, 15)
-			},
-			() => alert('Could not get your location.'),
-			{ enableHighAccuracy: true, timeout: 8000 }
-		)
+		map?.locate({ enableHighAccuracy: true, timeout: 8000, maximumAge: 60000 });
 	}
 
 	onDestroy(() => map?.remove());

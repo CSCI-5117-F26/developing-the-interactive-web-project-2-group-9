@@ -1,37 +1,39 @@
 
 <script lang="ts">
 
-  const { reviews, onSelectedReview } = $props()
+  const { reviews, onSelectedReview, onExitDetails } = $props()
 
-  function sendReview(review) {
-    onSelectedReview(review)
-  }
 </script>
 
 
 
+<div class="review-panel">
+  <button class="button is-small mb-3" type="button" onclick={onExitDetails}>← Back</button>
+  <ul class="review-list">
+      <h2 class="review-list-heading">
+        You've reviewed {reviews.length} {reviews.length === 1 ? 'item' : 'items'} at
+        <strong>{reviews[0].location.split(',')[0]}</strong>
+      </h2>
+      {#each reviews as review (review._id.$oid)}
+        <li>
+          <button type="button" class="review-card" onclick={() => onSelectedReview(review)}>
+            <div class="review-thumb">
+              {#if review.image}
+                <img src={review.image} alt={review.name} />
+              {/if}
+            </div>
 
-
-<div class='review-panel'>
-  <div class='container'>
-    {#if reviews.length == 0}
-    <div class="box is-primary">
-      <ul id="reviewList">No current reviews...</ul>
-    </div>
-    {:else}
-    <ul>
-      {#each reviews as review }
-      <button class="box has-text-centered" style="background-color: #7f5539; color: white;" onclick={() => sendReview(review)}>
-        {#if review.name.length < 30}
-          <ul id="reviewList">{review.name}</ul>
-        {:else}
-          <ul id="reviewList">{review.name.slice(1,30)}....</ul>
-        {/if}
-      </button>
+            <div class="review-card-body">
+              <p class="review-card-name">{review.name}</p>
+              <p class="review-card-location">{review.location.split(',')[0]}</p>
+             <div class="star-rating is-small">
+                {#each [1, 2, 3, 4, 5] as n}
+                  <span class:active={n <= review.rating}>★</span>
+                {/each}
+              </div>
+            </div>
+          </button>
+        </li>
       {/each}
     </ul>
-    {/if}
-    <p></p>
-  </div>
-  
 </div>
