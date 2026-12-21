@@ -1,7 +1,7 @@
 
 <script lang="ts">
 
-  const { reviews, onSelectedReview, onExitDetails } = $props()
+  const { title, reviews, onSelectedReview, onExitDetails } = $props()
 
 </script>
 
@@ -10,10 +10,10 @@
 <div class="review-panel">
   <button class="button is-small mb-3" type="button" onclick={onExitDetails}>← Back</button>
   <ul class="review-list">
-      <h2 class="review-list-heading">
-        You've reviewed {reviews.length} {reviews.length === 1 ? 'item' : 'items'} at
-        <strong>{reviews[0].location.split(',')[0]}</strong>
+      <h2 class="review-list-heading is-size-5 mb-0">
+        {title} <strong>{reviews[0].location.split(',')[0]}</strong> 
       </h2>
+      <p class="sidebar-user-email mb-0"> {reviews.length} reviews </p>
       {#each reviews as review (review._id.$oid)}
         <li>
           <button type="button" class="review-card" onclick={() => onSelectedReview(review)}>

@@ -1,11 +1,15 @@
 <script lang="ts">
 	import { authClient } from "#lib/auth-client.ts";
 	import { goto } from "$app/navigation";
+    import { page } from '$app/state';
 
     let email = $state('')
     let password = $state('')
     let errorMsg = $state('')
     let loading = $state(false)
+
+    const next = page.url.searchParams.get('redirectTo') ?? '';
+    const destination = /^\/share\/[\w-]+$/.test(next) ? next : '/home';
 
     async function handleSignin(e: SubmitEvent){
         e.preventDefault()
@@ -22,7 +26,16 @@
                 errorMsg = error.message ?? 'Sign in failed.'
                 return
             }
-            await goto('/home')
+            // await goto(destination)
+            if (destination.startsWith('/share/')) {
+                const res = await fetch(`${destination}?/save`, {
+                    method: 'POST',
+                    body: new FormData()
+                }).catch(() => null);
+                await goto(res?.ok ? '/home' : destination);
+            } else {
+                await goto(destination);
+            }
         } catch {
             errorMsg = 'Sorry something went wrong. Try again.'
         } finally {
@@ -161,7 +174,7 @@
 
         <p>
             Don't have an account?
-            <a href="/signup">Sign up</a>
+            <a href={`/signup${page.url.search}`}>Sign up</a>
         </p>
 
     </form>

@@ -55,13 +55,8 @@ body {
     cursor: default;
 }
 
-.profile-panel .menu-list a,
-.sidebar-footer .button,
-.review-panel .button,
-.review-panel .input,
-.review-panel .textarea,
-.review-modal .input,
-.review-modal .textarea,
+:is(.profile-panel, .review-panel, .review-modal) :is(.input, .textarea, .select select),
+:is(.profile-panel, .review-panel) .button,
 .review-image,
 .review-value,
 .review-card {
@@ -79,6 +74,21 @@ body {
     color: var(--brown);
 }
 
+.sidebar-footer .button.is-ghost {
+    background: none;
+    border-color: transparent;
+    color: var(--brown);
+    padding-left: 0;
+    text-decoration: none;
+}
+
+.sidebar-footer .button.is-ghost:hover,
+.sidebar-footer .button.is-ghost:focus-visible {
+    background: none;
+    color: var(--brown);
+    text-decoration: none;
+}
+
 .profile-panel .menu-list a,
 .review-card {
     transition: transform 0.2s ease, background-color 0.2s ease;
@@ -89,12 +99,14 @@ body {
     transform: translateY(-2px);
 }
 
-.profile-panel .title,
-.review-panel .label,
-.review-modal .label,
+:is(.profile-panel, .review-panel, .review-modal) .label,
 .review-modal .modal-card-title,
 .review-card-name {
     color: var(--brown);
+}
+
+.profile-panel .select:not(.is-multiple):not(.is-loading)::after {
+    border-color: var(--brown);
 }
 
 .profile-panel .subtitle,
@@ -153,9 +165,32 @@ body {
 }
 
 .sidebar-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
     margin-top: auto;
     border-top: 1px solid var(--sand);
     padding-top: 1rem;
+}
+
+.sidebar-user {
+    min-width: 0;
+}
+
+.sidebar-user p {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.sidebar-user-name {
+    color: var(--brown);
+    font-weight: 600;
+}
+.sidebar-user-email {
+    color: var(--brown);
+    font-size: 0.85rem;
 }
 
 /* ============ Review list ============ */

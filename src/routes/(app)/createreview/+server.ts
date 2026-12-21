@@ -2,6 +2,7 @@ import { json } from '@sveltejs/kit';
 import type { RequestHandler } from './$types';
 import { auth } from '#lib/server/auth.ts';
 import { db, EJSON } from '#lib/mongo.server.ts';
+import { randomUUID } from 'crypto';
 
 export const POST: RequestHandler = async ({ request }) => {
 	const session = await auth.api.getSession({ headers: request.headers });
@@ -28,7 +29,8 @@ export const POST: RequestHandler = async ({ request }) => {
 		description: new_review.description,
 		rating: new_review.rating,
 		lat,
-		lng
+		lng,
+		shareToken: randomUUID()
 	};
 
 	const result = await db.collection('reviews').insertOne(review);

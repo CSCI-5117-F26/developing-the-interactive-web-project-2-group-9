@@ -1,31 +1,34 @@
 <script lang="ts">
   import 'bulma/css/versions/bulma-no-dark-mode.min.css';
+	import LocationPicker from './LocationPicker.svelte';
 
 
-  const { review, onExitDetails, onDelete } = $props()
+  const { review, onExitDetails, onUpdate, onDelete } = $props()
   let editing = $state(false)
   let name = $state(review.name);
   let location = $state(review.location);
   let description = $state(review.description);
   let rating = $state(review.rating);
+  let shareStatus = $state('');
   
 
 
   const id = review._id.$oid
+
+  let lat = $state(review.lat);
+  let lng = $state(review.lng);
 
 
   async function editReview() {
     const result = await fetch(`/updatereview`, {
       method: "PATCH",
       headers: {"Content-Type": "application/json"},
-      body: JSON.stringify({id, name, location, description, rating})
+      body: JSON.stringify({ id, name, location, description, rating, lat, lng })
     })
     if (result.ok) {
-      console.log(result)
       editing = false
+      onUpdate({...review, name, location, description, rating, lat, lng })
     } else {
-      alert("crud")
-      console.log(result)
       return
     }
   }
@@ -46,6 +49,38 @@
       console.log(result)
       return
     }
+  }
+
+  async function shareReview() {
+    const [place, ...rest] = (location ?? '').split(',');
+    const address = rest.join(',').trim();
+    const stars = '★'.repeat(Number(rating)) + '☆'.repeat(5 - Number(rating));
+    const url = `${window.location.origin}/share/${review.shareToken}`;
+
+    const message = [
+      "Check out my latest meal review! ",
+      place ? `${name} at ${place}` : name,
+      stars,
+      description ? `"${description}"` : '',
+      address
+    ].filter(Boolean).join('\n');
+
+    if (navigator.share) {
+      try {
+        await navigator.share({ text: `${message}\n${url}` });
+      } catch (err) {
+        if ((err as Error).name !== 'AbortError') shareStatus = 'Could not share';
+      }
+      return;
+    }
+
+    try {
+      await navigator.clipboard.writeText(`${message}\n${url}`);
+      shareStatus = 'Review copied!';
+    } catch {
+      shareStatus = 'Could not copy review';
+    }
+    setTimeout(() => (shareStatus = ''), 2000);
   }
 
 
@@ -74,7 +109,7 @@
   <div class="field">
     <label class="label">Location</label>
     {#if editing}
-      <input class="input" type="text" bind:value={location} />
+      <LocationPicker bind:lat bind:lng bind:address={location} />
     {:else}
       <p class="review-value">{location}</p>
     {/if}
@@ -112,9 +147,12 @@
   <div class="buttons mt-4">
     {#if !editing}
       <button id="editButton" class="button" onclick={() => editing = true}>Edit</button>
+      <button class="button" type="button" onclick={shareReview}>Share</button>
     {:else}
       <button id="confirmButton" class="button" onclick={editReview}>Confirm Changes</button>
       <button id="deleteButton" class="button" onclick={deleteReview}>Delete Review</button>
     {/if}
   </div>
 </div>
+
+<p aria-live="polite">{shareStatus}</p>
