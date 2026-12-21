@@ -1,5 +1,6 @@
 <script lang="ts">
 	import LocationPicker from '#lib/components/LocationPicker.svelte';
+	import CameraUI from '#lib/components/cameraUI.svelte';
 
 	let { onClose, onReviewCreated } = $props();
 
@@ -48,9 +49,7 @@
 
 		<section class="modal-card-body">
 			<form>
-				<figure class="review-image">
-					<span>No image yet</span>
-				</figure>
+				<CameraUI></CameraUI>
 				<div class="field">
 					<label for="item" class="label">Review Item</label>
 					<div class="control">
