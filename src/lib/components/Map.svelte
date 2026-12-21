@@ -3,7 +3,7 @@
 	import type { Map as LeafletMap, Marker, Layer } from 'leaflet';
 	import { PUBLIC_CARTO_API_KEY } from '$app/env/public';
 
-	type Place = { id: string; name: string; lat: number; lng: number };
+	type Place = { id: string; name: string; lat: number; lng: number; reviews: {want?: boolean}[] };
 	let { places = [], onselect }: { places?: Place[]; onselect?: (p: Place) => void } = $props();
 
 	const DEFAULT_CENTER: [number, number] = [44.9727, -93.2354];
@@ -43,7 +43,6 @@
 
 		map.on('locationerror', (e) => {
 			console.warn('Location unavailable:', e.message);
-			fallbackView()
 		});
 
 		map = map;
@@ -62,6 +61,10 @@
 				.addTo(map)
 				.bindPopup(place.name)
 				.on('click', () => onselect?.(place));
+				
+			if (place.reviews.every((r) => r.want)) {
+				marker.getElement()?.classList.add('want-pin');
+			}
 			placeMarkers.push(marker);
 		}
 	});
@@ -85,6 +88,9 @@
 		height: 100%;
 		width: 100%;
 		min-height: 500px;
+	}
+	:global(.want-pin){
+		filter: hue-rotate(120deg);
 	}
 	.locate-btn {
 		position: absolute;

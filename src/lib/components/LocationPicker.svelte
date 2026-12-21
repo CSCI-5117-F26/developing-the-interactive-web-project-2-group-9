@@ -30,6 +30,8 @@
 			skipIcons: true
 		});
 
+		if (address) autocomplete.setValue(address);
+
 		autocomplete.on('select', (result) => {
 			const p = (result as GeoFeature)?.properties;
 			if (!p) return;

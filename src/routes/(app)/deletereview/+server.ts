@@ -1,22 +1,24 @@
-import { json, error } from '@sveltejs/kit';
+import { json } from '@sveltejs/kit';
 import type { RequestHandler } from './$types';
 import { auth } from "#lib/server/auth.ts";
-import {db, EJSON} from '#lib/mongo.server.ts'
-import { redirect } from "@sveltejs/kit";
+import {db} from '#lib/mongo.server.ts'
 import { ObjectId } from 'mongodb';
 
 
 export const DELETE: RequestHandler = async ({ params, request }) => {
+  
   try {
+    const session = await auth.api.getSession({ headers: request.headers });
+    if (!session) {
+      return json({ error: 'Unauthorized' }, { status: 401 });
+    }
     const { id } = await request.json();
-    
-    console.log(id)
 
     if (!ObjectId.isValid(id)) {
       return json({ error: 'Invalid review ID' }, { status: 400 });
     }
   
-    const result = await db.collection('reviews').deleteOne({ _id: new ObjectId(id) })
+    const result = await db.collection('reviews').deleteOne({ _id: new ObjectId(id), user_id: session.user.id })
 
     if (result.matchedCount === 0) {
       return json({ error: 'Review not found' }, { status: 404 });

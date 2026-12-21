@@ -1,30 +1,34 @@
 import { json, error } from '@sveltejs/kit';
 import type { RequestHandler } from './$types';
 import { auth } from "#lib/server/auth.ts";
-import {db, EJSON} from '#lib/mongo.server.ts'
-import { redirect } from "@sveltejs/kit";
+import {db} from '#lib/mongo.server.ts'
 import { ObjectId } from 'mongodb';
 
 
 export const PATCH: RequestHandler = async ({ params, request }) => {
+  
   try {
-    const { id, name, location, description, rating } = await request.json();
-    
-    console.log(id)
+    const session = await auth.api.getSession({ headers: request.headers });
+    if (!session) {
+      return json({ error: 'Unauthorized' }, { status: 401 });
+    }
+
+    const { id, name, location, description, rating, lat, lng } = await request.json();
 
     if (!ObjectId.isValid(id)) {
-      console.log("asbjdsduhzfojkvbvckjshjlf")
       return json({ error: 'Invalid review ID' }, { status: 400 });
     }
   
     const result = await db.collection('reviews').updateOne(
-      { _id: new ObjectId(id) },
+      { _id: new ObjectId(id), user_id: session.user.id },
       {
         $set: {
           name,
           location,
           description,
           rating,
+          lat,
+          lng
         }
       }
     );
