@@ -395,6 +395,12 @@ body {
     border-color: var(--brown-dark);
 }
 
+#sign-in-button {
+    color: white;
+    background-color: #6b4630;
+    border-color: #9c6644;
+  }
+
 @media (max-width: 768px) {
     html,
     body {

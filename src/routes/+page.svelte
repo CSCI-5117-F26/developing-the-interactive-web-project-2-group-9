@@ -12,11 +12,11 @@
     </p>
 
     <div class="buttons is-centered mt-6">
-      <a href="/signin" class="button is-primary is-medium">
+      <a href="/signin" class="button is-primary is-medium" id="sign-in-button">
         Log In
       </a>
 
-      <a href="/signup" class="button is-dark is-medium">
+      <a href="/signup" class="button is-dark is-medium" id="sign-up-button">
         Sign Up
       </a>
     </div>
