@@ -205,6 +205,7 @@
 					<p class="sidebar-user-name mb-0">{data.user.name}</p>
 					<p class="sidebar-user-email mb-0">{data.user.email}</p>
 				</div>
+				<install class="download-button"></install>
 				<button class="button is-ghost" onclick={handleLogout} type="button">Sign out</button>
 			</div>
 		</div>
