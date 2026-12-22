@@ -55,22 +55,22 @@ Which (if any) progressive web app feature(s) does your app support?
 **[Add a screenshot of each key page](https://stackoverflow.com/questions/10189356/how-to-add-screenshot-to-readmes-in-github-repository)
 along with a very brief caption:**
 
-![Alt text](/../screenshots/screenshots/"Map View.png" "Map View")
+![](/../screenshots/screenshots/Map_View.png "Map View")
 Map with all your reviews.
 
-![Alt text](/../screenshots/screenshots/"List View.png" "List View")
+![](/../screenshots/screenshots/List_View.png "List View")
 List with all your reviews.
 
-![Alt text](/../screenshots/screenshots/"Create Page.png" "Create Page")
+![](/../screenshots/screenshots/Create_Page.png "Create Page")
 Page to create a new review.
 
-![Alt text](/../screenshots/screenshots/"Edit Page.png" "Edit Page")
+![](/../screenshots/screenshots/Edit_Page.png" "Edit Page")
 Page with sidebar able to edit details of review.
 
-![Alt text](/../screenshots/screenshots/"Share Page.png" "Share Page")
+![](/../screenshots/screenshots/Share_Page.png "Share Page")
 Page with review someone has shared with you
 
-t text](/../screenshots/screenshots/"Want to Try.png" "Want To Try Page")
+![](/../screenshots/screenshots/Want_to_Try.png "Want To Try Page")
 Map view filtered with places user wants to try after being shared a review.
 
 
