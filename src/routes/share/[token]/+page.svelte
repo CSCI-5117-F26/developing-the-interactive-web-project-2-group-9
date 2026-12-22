@@ -14,7 +14,7 @@
 		
 		{#if review.photo}
 			<div class="review-image">
-				<img src={review.photo}>
+				<img src={review.photo} alt={review.name}>
 			</div>
         {/if}
 

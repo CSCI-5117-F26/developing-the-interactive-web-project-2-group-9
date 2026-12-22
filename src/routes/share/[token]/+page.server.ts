@@ -54,7 +54,7 @@ export const actions: Actions = {
 					lng: review.lng,
 					recommended_by: review.user_id,
 					created_at: new Date(),
-					photo: review.photo
+					photo: `data:image/png;base64,${review.photo.toString('base64')}`
 				}
 			},
 			{ upsert: true }

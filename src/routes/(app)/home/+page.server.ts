@@ -44,10 +44,10 @@ export const load: PageServerLoad = async ({ request }) => {
             location: w.location,
             lat: w.lat,
             lng: w.lng,
-            image: original?.image ?? null,
+            photo: w.photo ? `data:image/png;base64,${w.photo.toString('base64')}` : null,
             description: original?.description ?? '',
             rating: Number(original?.rating ?? 0),
-            from: sender?.name?.split(' ')[0] || 'a friend'
+            from: sender?.name?.split(' ')[0] || 'a friend',
         }
     })
 

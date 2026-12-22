@@ -9,8 +9,10 @@
 <div class="review-panel">
 	<button class="button is-small mb-3" type="button" onclick={onExit}>← Back</button>
 
-	{#if want.image}
-		<div class="review-image"><img src={want.image} alt={want.name} /></div>
+	{#if want.photo}
+		<div class="review-image">
+			<img src={want.photo} alt={want.name} />
+		</div>
 	{/if}
 	<p class="review-value is-title mb-3">{want.name}</p>
 	<p class="review-value mb-3">{want.location}</p>
