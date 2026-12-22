@@ -64,13 +64,13 @@ List with all your reviews.
 ![](/../screenshots/screenshots/Create_Page.png "Create Page")
 Page to create a new review.
 
-![](/../screenshots/screenshots/Edit_Page.png" "Edit Page")
+![](/../screenshots/screenshots/Edit_Page.png "Edit Page")
 Page with sidebar able to edit details of review.
 
-![](/../screenshots/screenshots/Share_Page.png "Share Page")
+![](/../screenshots/screenshots/Share_Screen.png "Share Page")
 Page with review someone has shared with you
 
-![](/../screenshots/screenshots/Want_to_Try.png "Want To Try Page")
+![](/../screenshots/screenshots/Want_To_Try.png "Want To Try Page")
 Map view filtered with places user wants to try after being shared a review.
 
 
