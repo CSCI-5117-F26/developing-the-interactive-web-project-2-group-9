@@ -9,6 +9,7 @@
   let location = $state(review.location);
   let description = $state(review.description);
   let rating = $state(review.rating);
+
   
 
 
@@ -57,7 +58,7 @@
 
   <figure class="review-image">
     {#if review.photo}
-      <ReviewPhoto binary_data={review.photo}></ReviewPhoto>
+    <img src="data:image/png;base64, {review.photo.$binary.base64}" alt="Red dot" />
     {:else}
       <span>No image yet</span>
     {/if}
