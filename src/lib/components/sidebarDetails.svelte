@@ -1,5 +1,6 @@
 <script lang="ts">
   import 'bulma/css/versions/bulma-no-dark-mode.min.css';
+  import ReviewPhoto from '#lib/components/reviewPhoto.svelte';
 
 
   const { review, onExitDetails, onDelete } = $props()
@@ -55,8 +56,8 @@
   <button class="button is-small mb-3" type="button" onclick={onExitDetails}>← Back</button>
 
   <figure class="review-image">
-    {#if review.image}
-      <img src={review.image} alt={name} />
+    {#if review.photo}
+      <ReviewPhoto binary_data={review.photo}></ReviewPhoto>
     {:else}
       <span>No image yet</span>
     {/if}

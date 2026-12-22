@@ -3,17 +3,17 @@
      * Page Logic
      * 
     */
-    let want_photo = $state(false);
     let photo_taken = $state(false);
-    function include_photo_button() {
-        want_photo = true;
-        start_camera();
-    }
-    function cancel_photo_button() {
-        want_photo = false;
-        stop_camera();
+    let camera_started = $state(false);
+
+    function retake_photo_button() {
+        photo_taken = false;
     }
 
+    function camera_start_butt() {
+        camera_started = true;
+        start_camera();
+    }
     /***
      * Camera Logic
      * Steal COUGH... "borrow" Kulver's code
@@ -50,10 +50,7 @@
 		}
 	});
 	
-
-
-
-    async function start_camera() {
+     async function start_camera() {
 		try {
 			stream = await navigator.mediaDevices.getUserMedia({ video: true, audio: false })
 		} catch (err) {
@@ -83,29 +80,26 @@
     let photo = $state()
 	async function take_photo() {
 		if (captureDevice) {
-			const blob = await captureDevice.takePhoto()
-			const url = URL.createObjectURL(blob)
-			photos.push({blob, url})
+			const blob = await captureDevice.takePhoto();
+			const url = URL.createObjectURL(blob);
+			photos.push({blob, url});
+            photo = {blob, url};
+            photo_taken = true;
 		}
 	}
 </script>
 
 <div class=camera>
-    {#if want_photo}
-        {#if photo_taken}
-            <canvas id="canvas"></canvas>
-            <div class="output">
-                <img id="photo" src={photo} alt="The screen capture will appear in this box."/>
-            </div>
-        {:else}
-            <video bind:this={video} width={width} height={height}>Video stream not available.</video>
-            <button onclick={take_photo} type="button" id="start-button">Take photo</button>
-        {/if}
+    {#if photo_taken}
+        <canvas id="canvas"></canvas>
+        <div class="output">
+            <img id="photo" src={photo.url} alt="The screen capture will appear in this box."/>
+        </div>
+        <button onclick={retake_photo_button} type="button">Retake Photo</button>
     {:else}
-        <figure class="review-image">
-            <span>No image included</span>
-        </figure>
+        <video bind:this={video} width={width} height={height}>Video stream not available.</video>
+        <button onclick={camera_started ? start_camera : take_photo} type="button" id="start-button">
+            {camera_started ? 'Take Photo' : 'Begin Capture'}</button>
+        
     {/if}
-    <button type="button" onclick={want_photo ? cancel_photo_button : include_photo_button}>
-        {want_photo ? 'Cancel Photo' : 'Include Photo'}</button>
 </div>

@@ -1,6 +1,6 @@
 <script lang="ts">
 	import LocationPicker from '#lib/components/LocationPicker.svelte';
-	import CameraUI from '#lib/components/cameraUI.svelte';
+	import Camera from '#lib/components/camera.svelte';
 
 	let { onClose, onReviewCreated } = $props();
 
@@ -8,6 +8,8 @@
 	let description = $state('');
 	let rating = $state(3);
 	let saving = $state(false);
+	let want_photo = $state(false);
+	let camera_ref:any = $state()
 
 	// from the LocationPicker
 	let lat = $state<number>();
@@ -18,11 +20,19 @@
 		if (!name.trim()) return;
 		saving = true;
 		try {
+			let form_data = new FormData();
+			form_data.append('review_text', JSON.stringify({ name, location: address, description, rating, lat, lng }))
+			if (want_photo && camera_ref) {
+				const photo = await camera_ref.get_photo();
+				if (photo) {
+					form_data.append('photo', photo);
+				}
+			}
+
 			const result = await fetch('/createreview', {
-				method: 'POST',
-				headers: { 'Content-Type': 'application/json' },
-				body: JSON.stringify({ name, location: address, description, rating, lat, lng })
-			});
+					method: 'POST',
+					body: form_data,
+				});
 
 			if (!result.ok) {
 				alert('Something went wrong creating the review.');
@@ -34,6 +44,14 @@
 			onClose();
 		} finally {
 			saving = false;
+		}
+	}
+
+	function want_photo_button() {
+		if (want_photo == true) {
+			want_photo = false;
+		} else {
+			want_photo = true;
 		}
 	}
 </script>
@@ -49,7 +67,14 @@
 
 		<section class="modal-card-body">
 			<form>
-				<CameraUI></CameraUI>
+				{#if want_photo}
+					<Camera bind:this={camera_ref}></Camera>
+				{:else}
+					<figure class="review-image">
+						<span>No image included</span>
+					</figure>
+				{/if}
+				<button type="button" onclick={want_photo_button}>{want_photo ? 'Cancel Photo' : 'Include Photo'}</button>
 				<div class="field">
 					<label for="item" class="label">Review Item</label>
 					<div class="control">

@@ -42,7 +42,9 @@
 		"better-auth": "^1.7.29",
 		"bulma": "^1.0.4",
 		"ci": "^2.3.0",
+		"image-capture": "^0.4.0",
 		"leaflet": "^1.9.4",
-		"mongodb": "^7.10.0"
+		"mongodb": "^7.10.0",
+		"svelte-sonner": "^1.2.3"
 	}
 }
