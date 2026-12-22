@@ -1,6 +1,7 @@
 <script lang="ts">
   import 'bulma/css/versions/bulma-no-dark-mode.min.css';
-	import LocationPicker from './LocationPicker.svelte';
+	import LocationPicker from '#lib/components/LocationPicker.svelte';
+  import ReviewPhoto from '#lib/components/reviewPhoto.svelte';
 
 
   const { review, onExitDetails, onUpdate, onDelete } = $props()
@@ -10,6 +11,7 @@
   let description = $state(review.description);
   let rating = $state(review.rating);
   let shareStatus = $state('');
+
   
 
 
@@ -90,8 +92,8 @@
   <button class="button is-small mb-3" type="button" onclick={onExitDetails}>← Back</button>
 
   <figure class="review-image">
-    {#if review.image}
-      <img src={review.image} alt={name} />
+    {#if review.photo}
+    <img src="data:image/png;base64, {review.photo.$binary.base64}" alt="Red dot" />
     {:else}
       <span>No image yet</span>
     {/if}

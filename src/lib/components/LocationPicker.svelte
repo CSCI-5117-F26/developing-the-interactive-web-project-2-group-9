@@ -77,7 +77,7 @@
 		const fallback = `${la.toFixed(5)}, ${ln.toFixed(5)}`;
 		try {
 			const res = await fetch(
-				`https://api.geoapify.com/v1/geocode/reverse?lat=${la}&lon=${ln}&apiKey=${PUBLIC_GEOAPIFY_API_KEY}`
+				`https://api.geoapify.com/v1/geocode/reverse?lat=${la}&lon=${ln}&type=amenity&apiKey=${PUBLIC_GEOAPIFY_API_KEY}`
 			);
 			const data = (await res.json()) as GeoResponse;
 			return data.features?.[0]?.properties?.formatted ?? fallback;
