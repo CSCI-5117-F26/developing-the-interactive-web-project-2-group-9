@@ -133,18 +133,56 @@
     {:else}
         {#if stream}
             <video bind:this={video} width={width} height={height}>Video stream not available.</video>
+            <br>
             <button onclick={take_photo}>Take photo</button>
         {:else}
-            <figure class="review-image">
-                <p>Upload Photo</p>
-                <br>
-                <input type="file" bind:files={files}>
-                <br>
-                <p>Or</p>
-                <br>
-                <button onclick={start_camera}>Start Capture</button>
-            </figure>
+            <div class="stack">
+                <span>
+                    <input id="file_up" type="file" bind:files={files}>
+                </span>
+                <span>
+                    <p>Or</p>
+                </span>
+                <span>
+                    <button onclick={start_camera}>Start Capture</button>
+                </span>
+            </div>
         {/if}
     {/if}
     
 </div>
+
+<style>
+    .camera button {
+		background-color: #7f5539;
+		color: white;
+		border: none;
+		border-radius: 4px;
+		padding: 0.4em 0.8em;
+		cursor: pointer;
+		align-self: flex-start;
+	}
+
+    .stack {
+        width: 100%;
+        aspect-ratio: 4 / 3;
+        margin: 0 0 1.25rem;
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+        justify-content: center; /* Centers items vertically in the container */
+        align-items: center;
+        gap: 1rem;
+        height: 30vh;
+        background-color: var(--cream);
+        border: 2px solid var(--sand);
+        border-radius: var(--radius);
+        color: var(--brown);
+    }
+
+    .stack span {
+        flex: 1;
+        display: flex;
+        align-items: center;
+    }
+</style>

@@ -375,6 +375,16 @@ body {
     background-color: var(--danger);
     color: white;
 }
+
+#includePhotoButton {
+    padding: 5px 10px;
+    border: 2px;
+    border-radius: 1px;
+    color: white;
+    background-color: var(--brown);
+    border-color: var(--brown-dark);
+}
+
 @media (max-width: 768px) {
     html,
     body {

@@ -104,26 +104,29 @@
 <div class="review-panel">
   <button class="button is-small mb-3" type="button" onclick={onExitDetails}>← Back</button>
 
-  <figure class="review-image">
+  
     {#if editing}
       {#if wants_new_photo}
         <Camera bind:this={camera_ref}></Camera>
       {:else}
+        <figure class="review-image">
         {#if review.photo}
           <img src="data:image/png;base64, {review.photo.$binary.base64}" alt={review.name} />
         {:else}
           <span>Review didn't include image, add new photo?</span>
         {/if}
+        </figure>
       {/if}
-      <button type="button" onclick={new_photo_button}>{wants_new_photo ? 'Keep Photo' : 'New Photo'}</button>
+      <button type="button" id="includePhotoButton" onclick={new_photo_button}>{wants_new_photo ? 'Keep Photo' : 'New Photo'}</button>
     {:else}
+      <figure class="review-image">
       {#if review.photo}
         <img src="data:image/png;base64, {review.photo.$binary.base64}" alt={review.name} />
       {:else}
         <span>Review didn't include image</span>
       {/if}
+      </figure>
     {/if}
-  </figure>
 
   <div class="field">
     <label class="label">Review Item</label>

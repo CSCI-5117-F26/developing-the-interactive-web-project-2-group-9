@@ -74,7 +74,7 @@
 						<span>No image included</span>
 					</figure>
 				{/if}
-				<button type="button" onclick={want_photo_button}>{want_photo ? 'Cancel Photo' : 'Include Photo'}</button>
+				<button type="button" id="includePhotoButton" onclick={want_photo_button}>{want_photo ? 'Cancel Photo' : 'Include Photo'}</button>
 				<div class="field">
 					<label for="item" class="label">Review Item</label>
 					<div class="control">
