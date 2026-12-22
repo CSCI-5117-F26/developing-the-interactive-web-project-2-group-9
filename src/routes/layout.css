@@ -412,18 +412,3 @@ body {
     }
 
 }
-@media (max-width: 768px) {
-    .reviews-col {
-        width: 100% !important;
-        min-width: 0 !important;
-        max-width: 100% !important;
-        left: 0 !important;
-        right: 0 !important;
-    }
-
-    .profile-panel,
-    .review-panel {
-        width: 100% !important;
-        max-width: 100% !important;
-    }
-}
