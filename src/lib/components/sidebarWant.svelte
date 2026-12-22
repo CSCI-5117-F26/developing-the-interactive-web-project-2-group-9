@@ -4,6 +4,7 @@
 	const { want, onExit, onTried } = $props();
 	let rating = $state(0);
 	let errorMsg = $state('');
+	console.log(want)
 </script>
 
 <div class="review-panel">

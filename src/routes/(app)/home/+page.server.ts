@@ -44,7 +44,7 @@ export const load: PageServerLoad = async ({ request }) => {
             location: w.location,
             lat: w.lat,
             lng: w.lng,
-            photo: w.photo ? `data:image/png;base64,${w.photo.toString('base64')}` : null,
+            photo: original.photo ? `${w.photo.toString('base64')}` : null,
             description: original?.description ?? '',
             rating: Number(original?.rating ?? 0),
             from: sender?.name?.split(' ')[0] || 'a friend',

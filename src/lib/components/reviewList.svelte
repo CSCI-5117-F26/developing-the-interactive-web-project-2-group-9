@@ -1,5 +1,6 @@
 <script lang="ts">
 	const { title, reviews, hasReviews, onSelectedReview } = $props();
+	console.log('reviews')
 	console.log(reviews)
 </script>
 
