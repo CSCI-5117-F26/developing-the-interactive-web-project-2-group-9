@@ -32,7 +32,7 @@
 			const result = await fetch('/createreview', {
 					method: 'POST',
 					body: form_data,
-				});
+			});
 
 			if (!result.ok) {
 				alert('Something went wrong creating the review.');

@@ -1,5 +1,4 @@
 <script lang="ts">
-  import ReviewPhoto from "#lib/components/reviewPhoto.svelte";
   const { title, reviews, onSelectedReview, onExitDetails } = $props()
 
 
@@ -19,7 +18,7 @@
           <button type="button" class="review-card" onclick={() => onSelectedReview(review)}>
             <div class="review-thumb">
               {#if review.photo}
-                <ReviewPhoto binary_data={review.photo}></ReviewPhoto>
+                <img src="data:image/png;base64, {review.photo.$binary.base64}" alt={review.name} />
               {/if}
             </div>
 

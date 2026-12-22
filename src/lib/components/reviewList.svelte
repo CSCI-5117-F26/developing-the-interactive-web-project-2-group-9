@@ -12,7 +12,9 @@
 				<li>
 					<button type="button" class="review-card" onclick={() => onSelectedReview(review)}>
 						<div class="review-thumb">
-							{#if review.image}<img src={review.image} alt={review.name} />{/if}
+							{#if review.photo}
+								<img src="data:image/png;base64, {review.photo.$binary.base64}" alt={review.name} />
+							{/if}
 						</div>
 						<div class="review-card-body">
 							<p class="review-card-name">{review.name}</p>
