@@ -381,7 +381,7 @@ body {
         width: 100%;
         max-width: 100%;
         overflow-x: hidden;
-        --map-h: 30dvh;
+        --map-h: 50dvh;
     }
 
     .map-col {
