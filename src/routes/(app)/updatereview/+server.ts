@@ -16,7 +16,6 @@ export const PATCH: RequestHandler = async ({ params, request }) => {
     const review_text = JSON.parse(new_review.get('review_text'));
     const review_photo = new_review.get('photo');
 
-    console.log(review_text)
     //const { id, name, location, description, rating, lat, lng } = await request.json();
     
     if (!ObjectId.isValid(review_text.id)) {

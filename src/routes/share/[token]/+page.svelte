@@ -11,11 +11,12 @@
 			<p class="review-card-name">{data.senderName} thinks you'd love this!</p>
 			<p class="mb-4">Save it to your Want to try list so you don't forget.</p>
 		{/if}
-		{#if review.image}
+		
+		{#if review.photo}
 			<div class="review-image">
-				<img src={review.image} alt={review.name} />
+				<img src={review.photo}>
 			</div>
-		{/if}
+        {/if}
 
 		<h1 class="review-value is-title mb-3">{review.name}</h1>
 

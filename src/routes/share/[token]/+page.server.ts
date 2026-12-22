@@ -29,8 +29,8 @@ export const load: PageServerLoad = async ({ params, request }) => {
 			location: review.location,
 			description: review.description,
 			rating: Number(review.rating ?? 0),
-			image: review.image ?? null
-		}
+			photo: `data:image/png;base64,${review.photo.toString('base64')}`
+		},
 	};
 };
 
