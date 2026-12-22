@@ -1,7 +1,7 @@
 <script lang="ts">
   import 'bulma/css/versions/bulma-no-dark-mode.min.css';
 	import LocationPicker from '#lib/components/LocationPicker.svelte';
-  import ReviewPhoto from '#lib/components/reviewPhoto.svelte';
+	import Camera from './camera.svelte';
 
 
   const { review, onExitDetails, onUpdate, onDelete } = $props()
@@ -11,8 +11,8 @@
   let description = $state(review.description);
   let rating = $state(review.rating);
   let shareStatus = $state('');
-
-  
+  let wants_new_photo = $state(false);
+  let camera_ref:any = $state();
 
 
   const id = review._id.$oid
@@ -22,11 +22,18 @@
 
 
   async function editReview() {
-    const result = await fetch(`/updatereview`, {
-      method: "PATCH",
-      headers: {"Content-Type": "application/json"},
-      body: JSON.stringify({ id, name, location, description, rating, lat, lng })
-    })
+    let form_data = new FormData();
+    form_data.append('review_text', JSON.stringify({ id, name, location, description, rating, lat, lng }));
+    if (wants_new_photo && camera_ref) {
+				const photo = await camera_ref.get_photo();
+				if (photo) {
+					form_data.append('photo', photo);
+				}
+			}
+    const result = await fetch('/updatereview', {
+					method: 'PATCH',
+					body: form_data,
+			});
     if (result.ok) {
       editing = false
       onUpdate({...review, name, location, description, rating, lat, lng })
@@ -85,17 +92,36 @@
     setTimeout(() => (shareStatus = ''), 2000);
   }
 
-
+  function new_photo_button() {
+    if (wants_new_photo == true) {
+      wants_new_photo = false;
+    } else {
+      wants_new_photo = true;
+    }
+  }
 </script>
 
 <div class="review-panel">
   <button class="button is-small mb-3" type="button" onclick={onExitDetails}>← Back</button>
 
   <figure class="review-image">
-    {#if review.photo}
-    <img src="data:image/png;base64, {review.photo.$binary.base64}" alt="Red dot" />
+    {#if editing}
+      {#if wants_new_photo}
+        <Camera bind:this={camera_ref}></Camera>
+      {:else}
+        {#if review.photo}
+          <img src="data:image/png;base64, {review.photo.$binary.base64}" alt={review.name} />
+        {:else}
+          <span>Review didn't include image, add new photo?</span>
+        {/if}
+      {/if}
+      <button type="button" onclick={new_photo_button}>{wants_new_photo ? 'Keep Photo' : 'New Photo'}</button>
     {:else}
-      <span>No image yet</span>
+      {#if review.photo}
+        <img src="data:image/png;base64, {review.photo.$binary.base64}" alt={review.name} />
+      {:else}
+        <span>Review didn't include image</span>
+      {/if}
     {/if}
   </figure>
 
