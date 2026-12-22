@@ -5,7 +5,7 @@ CSCI 5117, Fall 2026, [assignment description](https://canvas.umn.edu/courses/57
 ## App Info:
 
 * Team Name: The Chefs
-* App Name: Food Journal (CHANGE THIS NAME IS BUNS)
+* App Name: Foodies
 * App Link: <https://developing-the-interactive-web-proj-eight.vercel.app/>
 
 ### Students
