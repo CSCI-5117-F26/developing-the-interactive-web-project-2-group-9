@@ -80,6 +80,9 @@ Map view filtered with places user wants to try after being shared a review.
 Please do not document required libraries (e.g., VUE, Firebase, vuefire).**
 
 * GoogleChromeLabs/imagecapture-polyfill: Used to make image capture API work on browsers other than chrome
+* Geoapify: Used for search by address/location
+* bulma-css: Styling library
+* leaflet: Map
 
 **If there's anything else you would like to disclose about how your project
 relied on external code, expertise, or anything else, please disclose that
