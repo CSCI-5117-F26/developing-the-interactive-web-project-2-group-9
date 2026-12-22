@@ -9,7 +9,5 @@ export const load: PageServerLoad = async ({ request }) => {
     })
     if(session) {
         redirect(302, '/home')
-    } else {
-        redirect(302, '/signin')
     }
 }

@@ -121,7 +121,7 @@
 	async function handleLogout() {
 		const { error } = await authClient.signOut();
 		if (error) return;
-		await goto('/signin');
+		await goto('/');
 	}
 </script>
 
