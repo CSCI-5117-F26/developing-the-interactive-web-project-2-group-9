@@ -375,3 +375,27 @@ body {
     background-color: var(--danger);
     color: white;
 }
+@media (max-width: 768px) {
+    body {
+        --map-h: 30dvh;              
+    }
+
+    .map-col {
+        left: 0;
+        bottom: auto;
+        height: var(--map-h);
+    }
+
+    .reviews-col {
+        top: var(--map-h);
+        right: 0;
+        width: auto;
+        border-right: none;
+        border-top: 2px solid var(--sand);
+    }
+
+    #addReviewButton {
+        bottom: 0.75rem;
+        right: 0.75rem;
+    }
+}
