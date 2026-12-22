@@ -53,7 +53,8 @@ export const actions: Actions = {
 					lat: review.lat,
 					lng: review.lng,
 					recommended_by: review.user_id,
-					created_at: new Date()
+					created_at: new Date(),
+					photo: review.photo
 				}
 			},
 			{ upsert: true }
